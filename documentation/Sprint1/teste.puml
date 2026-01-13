@@ -1,0 +1,33 @@
+@startuml
+package "Product Structure" {
+  class Product {
+    +idProduct
+    +description
+  }
+
+  class Component {
+    +idComponent
+    +quantity
+  }
+
+  class BOMMaterial {
+    +idBOMMaterial
+    +quantity
+  }
+
+  class RawMaterial {
+    +idRawMaterial
+    +name
+    +quantity
+  }
+
+  Product --> Component : "has"
+  Component --> BOMMaterial : "has"
+  BOMMaterial --> RawMaterial : "quantity"
+}
+
+note right of Product : "Represents the finished product"
+note right of Component : "Individual components that make up the product"
+note right of BOMMaterial : "Bill of Materials for the product"
+note right of RawMaterial : "Raw materials used in the BOM"
+@enduml

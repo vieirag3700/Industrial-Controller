@@ -1,0 +1,137 @@
+Temperature and humidity readings collected over 15 minutes (one measurement every 10 seconds), capturing transitions between environments with varying temperature and humidity levels.
+
+Counter nº 1  
+Setup complete!  
+Attempting to read from DHT11 sensor...  
+Humidity: 61.00 %	Temperature: 20.20 °C  
+Counter nº 2  
+Attempting to read from DHT11 sensor...  
+Humidity: 63.00 %	Temperature: 20.30 °C  
+Counter nº 3  
+Attempting to read from DHT11 sensor...  
+Humidity: 62.00 %	Temperature: 20.30 °C  
+Counter nº 4  
+Attempting to read from DHT11 sensor...  
+Humidity: 60.00 %	Temperature: 20.30 °C  
+Counter nº 5  
+Attempting to read from DHT11 sensor...  
+Humidity: 59.00 %	Temperature: 20.10 °C  
+Counter nº 6  
+Attempting to read from DHT11 sensor...  
+Humidity: 58.00 %	Temperature: 20.10 °C  
+Counter nº 7  
+Attempting to read from DHT11 sensor...  
+Humidity: 58.00 %	Temperature: 20.00 °C  
+Counter nº 8  
+Attempting to read from DHT11 sensor...  
+Humidity: 57.00 %	Temperature: 19.90 °C  
+Counter nº 9  
+Attempting to read from DHT11 sensor...  
+Humidity: 58.00 %	Temperature: 19.90 °C  
+Counter nº 10  
+Attempting to read from DHT11 sensor...  
+Humidity: 59.00 %	Temperature: 19.90 °C  
+Counter nº 11  
+Attempting to read from DHT11 sensor...  
+Humidity: 59.00 %	Temperature: 19.90 °C  
+Counter nº 12  
+Attempting to read from DHT11 sensor...  
+Humidity: 59.00 %	Temperature: 19.80 °C  
+Counter nº 13  
+Attempting to read from DHT11 sensor...  
+Humidity: 59.00 %	Temperature: 19.80 °C  
+Counter nº 14  
+Attempting to read from DHT11 sensor...  
+Humidity: 60.00 %	Temperature: 19.80 °C  
+Counter nº 15  
+Attempting to read from DHT11 sensor...  
+Humidity: 60.00 %	Temperature: 19.80 °C  
+Counter nº 16  
+Attempting to read from DHT11 sensor...  
+Humidity: 61.00 %	Temperature: 19.80 °C  
+Counter nº 17  
+Attempting to read from DHT11 sensor...  
+Humidity: 61.00 %	Temperature: 19.80 °C  
+Counter nº 18  
+Attempting to read from DHT11 sensor...  
+Humidity: 61.00 %	Temperature: 19.80 °C  
+Counter nº 19  
+Attempting to read from DHT11 sensor...  
+Humidity: 62.00 %	Temperature: 20.10 °C  
+Counter nº 20  
+Humidity is 5% above the initial reading. Turning on HUM LED.  
+Humidity when LED turned on: 62.00  
+Attempting to read from DHT11 sensor...  
+Humidity: 65.00 %	Temperature: 20.50 °C  
+Counter nº 21  
+Humidity is 5% above the initial reading. Turning on HUM LED.  
+Humidity when LED turned on: 65.00  
+Attempting to read from DHT11 sensor...  
+Humidity: 67.00 %	Temperature: 20.70 °C  
+Counter nº 22  
+Humidity is 5% above the initial reading. Turning on HUM LED.  
+Humidity when LED turned on: 67.00  
+Attempting to read from DHT11 sensor...  
+Humidity: 70.00 %	Temperature: 20.80 °C  
+Counter nº 23  
+Humidity is 5% above the initial reading. Turning on HUM LED.  
+Humidity when LED turned on: 70.00  
+Attempting to read from DHT11 sensor...  
+Humidity: 71.00 %	Temperature: 21.10 °C  
+Counter nº 24  
+Humidity is 5% above the initial reading. Turning on HUM LED.  
+Humidity when LED turned on: 71.00  
+Attempting to read from DHT11 sensor...  
+Humidity: 73.00 %	Temperature: 21.50 °C  
+Counter nº 25  
+Humidity is 5% above the initial reading. Turning on HUM LED.  
+Humidity when LED turned on: 73.00  
+Attempting to read from DHT11 sensor...  
+Humidity: 75.00 %	Temperature: 21.70 °C  
+Counter nº 26  
+Humidity is 5% above the initial reading. Turning on HUM LED.  
+Humidity when LED turned on: 75.00  
+Attempting to read from DHT11 sensor...  
+Humidity: 76.00 %	Temperature: 21.90 °C  
+Counter nº 27  
+Humidity is 5% above the initial reading. Turning on HUM LED.  
+Humidity when LED turned on: 76.00  
+Attempting to read from DHT11 sensor...  
+Humidity: 78.00 %	Temperature: 22.00 °C  
+Counter nº 28  
+Humidity is 5% above the initial reading. Turning on HUM LED.  
+Humidity when LED turned on: 78.00  
+Attempting to read from DHT11 sensor...  
+Humidity: 77.00 %	Temperature: 22.20 °C  
+Counter nº 29  
+Attempting to read from DHT11 sensor...  
+Humidity: 73.00 %	Temperature: 22.10 °C  
+Counter nº 30  
+Attempting to read from DHT11 sensor...  
+Humidity: 70.00 %	Temperature: 21.80 °C  
+Counter nº 31  
+Attempting to read from DHT11 sensor...  
+Humidity: 69.00 %	Temperature: 21.70 °C  
+Counter nº 32  
+Attempting to read from DHT11 sensor...  
+Humidity: 67.00 %	Temperature: 21.50 °C  
+Counter nº 33  
+Attempting to read from DHT11 sensor...  
+Humidity: 65.00 %	Temperature: 21.30 °C  
+Counter nº 34  
+Attempting to read from DHT11 sensor...  
+Humidity: 63.00 %	Temperature: 21.10 °C  
+Counter nº 35  
+Attempting to read from DHT11 sensor...  
+Humidity: 60.00 %	Temperature: 20.90 °C  
+Counter nº 36  
+Attempting to read from DHT11 sensor...  
+Humidity: 58.00 %	Temperature: 20.60 °C  
+
+
+
+
+
+
+
+

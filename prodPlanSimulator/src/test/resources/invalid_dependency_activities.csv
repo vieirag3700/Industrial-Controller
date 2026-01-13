@@ -1,0 +1,3 @@
+ActivKey,descr,duration,duration-unit,tot-cost,predecessors
+A,Start,5,days,1000,
+B,Task 1,10,days,2000,X

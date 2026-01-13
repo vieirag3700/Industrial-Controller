@@ -1,0 +1,212 @@
+#include <DHT.h>
+
+// Pin Definitions
+#define DHT_PIN 15        // Pin where DHT11 sensor is connected
+#define DHT_TYPE DHT11    // Type of DHT sensor
+#define UPDATE_INTERVAL 2000  // Sensor reading interval in milliseconds
+#define BLINK_INTERVAL 500    // LED blink interval in milliseconds
+#define DISPLAY_DURATION 2000 // Duration to display machine state
+
+// Initialize DHT sensor
+DHT dht(DHT_PIN, DHT_TYPE);
+
+// LED Configuration
+const int ledPins[] = {1, 5, 9, 13, 22};  // LED pins array
+const int numLeds = sizeof(ledPins) / sizeof(ledPins[0]);
+
+// State Variables
+bool isBlinking = false;          // LED blinking state
+bool ledState = false;            // Built-in LED current state
+String machineState = "";         // Current machine state
+unsigned long lastBlinkTime = 0;  // Last LED blink timestamp
+unsigned long lastUpdateTime = 0;  // Last sensor update timestamp
+unsigned long stateDisplayTime = 0; // State display timestamp
+
+// System states
+const String STATE_ON = "ON";
+const String STATE_OFF = "OFF";
+const String STATE_OP = "OP";
+
+void setup() {
+    // Initialize built-in LED
+    pinMode(LED_BUILTIN, OUTPUT);
+
+    // Initialize all LED pins
+    for (int i = 0; i < numLeds; i++) {
+        pinMode(ledPins[i], OUTPUT);
+    }
+
+    Serial.begin(9600);
+
+    // Initialize DHT sensor
+    dht.begin();
+
+    // Check if sensor is responding by attempting to read
+    if (isnan(dht.readTemperature()) || isnan(dht.readHumidity())) {
+        Serial.println("ERROR,SENSOR_NOT_RESPONDING");
+    } else {
+        Serial.println("System initialized successfully");
+    }
+
+    // Test LEDs to ensure they are functioning
+    testLEDs();
+}
+
+void loop() {
+    processSerialCommands();
+    updateMachineState();
+    handleLedBlinking();
+    updateSensorData();
+}
+
+void testLEDs() {
+    Serial.println("Testing LEDs...");
+    for (int i = 0; i < numLeds; i++) {
+        digitalWrite(ledPins[i], HIGH);
+        Serial.println("LED " + String(ledPins[i]) + " state: HIGH");
+        delay(500);  // Wait 500 milliseconds
+    }
+    delay(2000);  // Keep LEDs on for 2 seconds
+    for (int i = 0; i < numLeds; i++) {
+        digitalWrite(ledPins[i], LOW);
+        Serial.println("LED " + String(ledPins[i]) + " state: LOW");
+    }
+    Serial.println("LED test complete.");
+}
+
+void processSerialCommands() {
+    if (Serial.available() > 0) {
+        String command = Serial.readStringUntil('\n');
+        command.trim();
+
+        Serial.println("Received command: " + command);
+
+        if (command.startsWith("OP,")) {
+            handleOperationalCommand(command);
+        }
+        else if (command.startsWith("ON,")) {
+            handleOnCommand(command);
+        }
+        else if (command == "OFF") {
+            handleOffCommand();
+        }
+
+        sendSensorData();  // Send updated sensor data after each command
+    }
+}
+
+void handleOperationalCommand(String command) {
+    isBlinking = true;
+    String binaryStr = command.substring(3);
+    Serial.println("Processing OP command, binary: " + binaryStr);
+
+    updateLedStates(binaryStr);
+    machineState = STATE_OP;
+    stateDisplayTime = millis();
+}
+
+void handleOnCommand(String command) {
+    isBlinking = false;
+    digitalWrite(LED_BUILTIN, HIGH);
+    String binaryStr = command.substring(3);
+    Serial.println("Processing ON command, binary: " + binaryStr);
+
+    updateLedStates(binaryStr);
+    machineState = STATE_ON;
+    stateDisplayTime = millis();
+}
+
+void handleOffCommand() {
+    isBlinking = false;
+    digitalWrite(LED_BUILTIN, LOW);
+    Serial.println("Processing OFF command");
+
+    // Turn off all LEDs
+    for (int i = 0; i < numLeds; i++) {
+        digitalWrite(ledPins[i], LOW);
+        Serial.println("LED " + String(ledPins[i]) + " state: LOW");
+    }
+
+    machineState = STATE_OFF;
+    stateDisplayTime = millis();
+}
+
+void updateLedStates(String binaryStr) {
+    int ledIndex = 0;
+    int strLength = binaryStr.length();
+
+    // Process bits in reverse order
+    for (int i = strLength - 1; i >= 0 && ledIndex < numLeds; i--) {
+        char bit = binaryStr.charAt(i);
+        if (bit == '1' || bit == '0') {
+            digitalWrite(ledPins[ledIndex], bit == '1' ? HIGH : LOW);
+            Serial.println("LED " + String(ledPins[ledIndex]) + " state: " + (bit == '1' ? "HIGH" : "LOW"));
+            ledIndex++;
+        }
+    }
+
+    // Turn off remaining LEDs
+    while (ledIndex < numLeds) {
+        digitalWrite(ledPins[ledIndex], LOW);
+        Serial.println("LED " + String(ledPins[ledIndex]) + " state: LOW");
+        ledIndex++;
+    }
+}
+
+void sendSensorData() {
+    float temperature = dht.readTemperature();
+    float humidity = dht.readHumidity();
+
+    if (isnan(temperature) || isnan(humidity)) {
+        Serial.println("ERROR: Unable to read sensor data");
+        return;
+    }
+
+    // Construir a mensagem em uma única string
+    String data = "TEMP&unit:celsius&value:";
+    data += String(int(round(temperature)));
+    data += "#HUM&unit:percent&value:";
+    data += String(int(round(humidity)));
+    data += "\n"; // Adiciona uma nova linha no final da string
+    // Print da string completa antes de enviar
+    Serial.print("Sending data: ");
+    Serial.println(data);
+
+    Serial.println(data);
+
+
+
+}
+
+void updateMachineState() {
+    if (millis() - stateDisplayTime < DISPLAY_DURATION) {
+        if (machineState == STATE_ON) {
+            digitalWrite(LED_BUILTIN, HIGH);
+        }
+        else if (machineState == STATE_OFF) {
+            digitalWrite(LED_BUILTIN, LOW);
+        }
+        else if (machineState == STATE_OP) {
+            digitalWrite(LED_BUILTIN, HIGH);
+        }
+    }
+}
+
+void handleLedBlinking() {
+    if (isBlinking) {
+        unsigned long currentMillis = millis();
+        if (currentMillis - lastBlinkTime >= BLINK_INTERVAL) {
+            lastBlinkTime = currentMillis;
+            ledState = !ledState;
+            digitalWrite(LED_BUILTIN, ledState);
+            Serial.println("Built-in LED blink state: " + String(ledState ? "HIGH" : "LOW"));
+        }
+    }
+}
+
+void updateSensorData() {
+    if (millis() - lastUpdateTime >= UPDATE_INTERVAL) {
+        lastUpdateTime = millis();
+        sendSensorData();
+    }
+}

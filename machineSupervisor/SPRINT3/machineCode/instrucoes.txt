@@ -1,0 +1,2 @@
+1;ON,ws13;OP,ws44;ON,ws44;OP,ws54;ON,ws54;OP,ws62;ON,ws62;OFF;
+3;ON,ws13;OP,ws41;ON,ws41;OP,ws56;ON,ws56;OFF;

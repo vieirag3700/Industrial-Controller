@@ -1,0 +1,155 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+'skinparam linetype ortho
+'left to ri-ght direction
+skinparam classAttributeIconSize 0
+hide circle
+hide methods
+
+class SystemUser   {
+    name
+    email
+    password
+    phone
+}
+
+class ProductionManager{
+
+}
+
+class PlantFloorManager {
+}
+
+class Administrator {
+    birthdate
+    admissionDate
+    address
+    idDocumentType
+    idDocumentNumber
+    --|> SystemUser
+}
+
+class Item {
+    idItem
+    priority
+    operations
+}
+
+class Customer{
+    idClient
+    name
+    address
+    email
+    phoneNumber
+}
+
+class ProductionOrder{
+    idOrder
+    date
+    status
+}
+
+class Machine {
+    idMachine
+    operationName
+    time
+}
+
+class CustomerOrder {
+    idOrder
+    idClient
+    date
+    status
+}
+
+class Variant {
+    idVariant
+    idProduct
+    name
+}
+
+class RawMaterial {
+    idRawMaterial
+    name
+    quantity
+}
+
+class Factory{
+    idFactory
+    factoryName
+    idType
+}
+
+class Company{
+    name
+    address
+    email
+    phoneNumber
+}
+
+class Component{
+    idComponent
+    name
+    quantity
+}
+
+class Operation{
+    idOperation
+    name
+    time
+}
+
+class Station{
+    idStation
+    name
+}
+
+class ProductLine{
+    idProductLine
+    name
+}
+
+
+class BillOfMaterials {
+    idBOM
+    idProduct
+    idComponent
+    quantity
+}
+
+class BillOfOperations {
+    idBOO
+    idProduct
+    idOperation
+    sequence
+}
+
+SystemUser   <|--- ProductionManager
+SystemUser   <|--- PlantFloorManager
+SystemUser   <|--- Administrator
+
+Administrator "1" -- "*" SystemUser   : manage >
+ProductionManager "*" -- "*" CustomerOrder : manage >
+ProductionManager "*" -- "*" Item : maintain information >
+PlantFloorManager "*" --"*" Machine : manage >
+PlantFloorManager "*" -- "*" ProductLine : manage >
+Company "1" -- "*" Factory : has >
+Company "1" -- "*" SystemUser   : has >
+Customer "1" -- "*" CustomerOrder : has >
+CustomerOrder "1" -- "*" ProductionOrder : generates >
+ProductionOrder "*" -- "1" Item : has >
+Factory "1" - "*" Station : has >
+Station "1" -- "*" Machine : has >
+Item "1" --"1" BillOfMaterials : has >
+Item "1" --"*" Variant : can have >
+Component "*" --"*" RawMaterial : can have >
+Item "1" -- "1" BillOfOperations : has >
+BillOfMaterials "1" -- "*" Component : can have >
+BillOfMaterials "1" -- "*" RawMaterial : can have >
+BillOfOperations "1" -- "*" Operation : has >
+Machine "1" -- "*" Operation : can perform >
+ProductLine "1" -- "*" ProductionOrder : has >
+
+@enduml

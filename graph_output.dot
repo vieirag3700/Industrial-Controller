@@ -1,0 +1,35 @@
+digraph G {
+rankdir=TB;
+label="PERT/CPM - Gerenciamento de Projeto";
+labelloc="t";
+fontsize=20;
+fontname="Times,serif";
+node [shape=ellipse, style=filled, fillcolor=white, fontname="Times,serif", fontsize=14];
+edge [fontname="Times,serif", fontsize=14];
+  "A" [label="ID: A\nDescription: High level analysis\nDuration: 1 week\nCost: 30,00"];
+  "B" [label="ID: B\nDescription: Order Hardware platform\nDuration: 4 week\nCost: 2500,00"];
+  "C" [label="ID: C\nDescription: Installation and commissioning of hardware\nDuration: 2 week\nCost: 1250,00"];
+  "D" [label="ID: D\nDescription: Detailed analysis of core modules\nDuration: 3 week\nCost: 30,00"];
+  "E" [label="ID: E\nDescription: Detailed analysis of supporting modules\nDuration: 2 week\nCost: 30,00"];
+  "F" [label="ID: F\nDescription: Programming of core modules\nDuration: 4 week\nCost: 20,00"];
+  "G" [label="ID: G\nDescription: Programming of supporting modules\nDuration: 3 week\nCost: 20,00"];
+  "H" [label="ID: H\nDescription: Quality assurance of core modules\nDuration: 2 week\nCost: 30,00"];
+  "I" [label="ID: I\nDescription: Quality assurance of supporting modules\nDuration: 1 week\nCost: 30,00"];
+  "J" [label="ID: J\nDescription: Application Manual\nDuration: 1 week\nCost: 550,00"];
+  "K" [label="ID: K\nDescription: User Manual\nDuration: 1 week\nCost: 750,00"];
+  "L" [label="ID: L\nDescription: Core and supporting module training\nDuration: 2 week\nCost: 1500,00"];
+  "A" -> "D";
+  "B" -> "C";
+  "C" -> "F";
+  "D" -> "E";
+  "D" -> "F";
+  "E" -> "G";
+  "F" -> "G";
+  "F" -> "H";
+  "G" -> "I";
+  "G" -> "J";
+  "G" -> "K";
+  "H" -> "L";
+  "I" -> "L";
+  "K" -> "L";
+}
